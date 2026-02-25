@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-MAX 360 - العرض التقديمي للمستثمرين</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2canvas and jsPDF for downloading -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B1120',
+                            navy: '#1E3A8A',
+                            gold: '#FBBF24',
+                            cyan: '#22D3EE',
+                            danger: '#EF4444'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            background-image: radial-gradient(circle at 50% 0%, #1e3a8a22 0%, #0f172a 100%);
+            min-height: 100vh;
+        }
+        
+        /* Slide styling for mobile aspect ratio (9:16) */
+        .slide-frame {
+            width: 400px;
+            height: 711px;
+            background-color: #0B1120;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border-radius: 1rem;
+            margin: 0 auto;
+        }
+
+        .slide-bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .glass-panel {
+            background: rgba(30, 58, 138, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+        }
+
+        .glow-circle {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(34,211,238,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #1e3a8a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+    </style>
+</head>
+<body class="antialiased py-10 px-4 md:px-8">
+
+    <div class="max-w-7xl mx-auto text-center mb-12" id="controls">
+        <h1 class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-l from-brand-gold to-brand-cyan mb-4">
+            G-MAX 360
+        </h1>
+        <p class="text-xl text-slate-300 font-semibold mb-6">العرض التقديمي الشامل للمستثمرين (Pitch Deck)</p>
+        
+        <div class="flex flex-col md:flex-row items-center justify-center gap-4 mb-6">
+            <button id="pdf-btn" onclick="downloadPDF()" class="bg-gradient-to-r from-brand-gold to-yellow-600 hover:from-yellow-500 hover:to-yellow-700 text-[#0B1120] font-black text-lg py-4 px-8 rounded-xl shadow-[0_0_20px_rgba(251,191,36,0.4)] transition transform hover:scale-105 flex items-center gap-3 w-full md:w-auto">
+                <i class="fa-solid fa-file-pdf text-2xl"></i>
+                تحميل العرض كاملاً كملف PDF
+            </button>
+        </div>
+        <p class="text-sm text-brand-cyan mb-8"><i class="fa-solid fa-circle-info"></i> إذا واجهت مشكلة في التنزيل هنا، قم بحفظ هذا الملف على حاسوبك بصيغة HTML وافتحه، سيعمل التحميل فوراً.</p>
+    </div>
+
+    <!-- Slides Container -->
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-12 justify-items-center">
+
+        <!-- Slide 1 -->
+        <div class="flex flex-col items-center gap-4">
+            <div id="slide-1" class="slide-frame flex flex-col justify-center items-center text-center p-8">
+                <div class="slide-bg-grid"></div>
+                <div class="glow-circle top-10 right-10"></div>
+                
+                <div class="relative z-10 w-full flex flex-col items-center gap-6">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-brand-cyan to-brand-navy flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(34,211,238,0.3)]">
+                        <i class="fa-solid fa-compass text-5xl text-white"></i>
+                    </div>
+                    
+                    <h2 class="text-5xl font-black text-white tracking-wider">
+                        G-MAX <span class="text-brand-gold">360</span>
+                    </h2>
+                    
+                    <div class="h-1 w-20 bg-brand-cyan rounded-full"></div>
+                    
+                    <h3 class="text-2xl font-bold text-slate-200">تطبيق المؤشر</h3>
+                    
+                    <div class="glass-panel p-6 mt-4 relative">
+                        <i class="fa-solid fa-quote-right absolute top-3 right-3 text-brand-cyan/30 text-3xl"></i>
+                        <p class="text-lg leading-relaxed font-semibold text-slate-100">
+                            بيئة أعمال متكاملة لتجار العراق..<br>
+                            <span class="text-brand-gold mt-2 block">من المصنع والمورد إلى تاجر التجزئة بضغطة زر.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="absolute bottom-8 text-center w-full z-10 text-slate-400 text-sm font-semibold">
+                    الجهة المطورة: <span class="text-brand-cyan">أقصى الحلول المتكاملة</span><br>
+                    (Aqsa Integrated Solutions)
+                </div>
+            </div>
+            <button onclick="downloadSlide('slide-1', '01_Cover')" class="bg-brand-navy hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 border border-blue-500/30 text-sm"><i class="fa-solid fa-image"></i> صورة</button>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="flex flex-col items-center gap-4">
+            <div id="slide-2" class="slide-frame flex flex-col p-8">
+                <div class="slide-bg-grid opacity-50"></div>
+                <div class="absolute top-0 right-0 w-full h-2 bg-brand-danger"></div>
+                
+                <div class="relative z-10 mt-6 mb-8">
+                    <h2 class="text-3xl font-black text-white mb-2">المشكلة <i class="fa-solid fa-triangle-exclamation text-brand-danger mr-2 text-2xl"></i></h2>
+                    <p class="text-brand-danger font-bold text-lg">لماذا ينزف السوق العراقي؟</p>
+                </div>
+
+                <div class="relative z-10 flex flex-col gap-4">
+                    <div class="glass-panel p-4 flex items-start gap-4 border-l-4 border-l-brand-danger">
+                        <div class="bg-brand-danger/20 p-2 rounded text-brand-danger shrink-0"><i class="fa-solid fa-handshake-slash fa-fw"></i></div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm mb-1">انعدام الثقة والضمان</h4>
+                            <p class="text-[11px] text-slate-300 leading-tight">الاعتماد على "الكلمة الشفهية" والبيع بالآجل يرفع نسب الديون المعدومة بشكل خطير.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-panel p-4 flex items-start gap-4 border-l-4 border-l-brand-danger">
+                        <div class="bg-brand-danger/20 p-2 rounded text-brand-danger shrink-0"><i class="fa-solid fa-money-bill-transfer fa-fw"></i></div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm mb-1">هدر التكاليف اللوجستية</h4>
+                            <p class="text-[11px] text-slate-300 leading-tight">استنزاف السيولة في شحن الحمولات الجزئية (LCL) وغياب التسعير العادل للشحن.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-4 flex items-start gap-4 border-l-4 border-l-brand-danger">
+                        <div class="bg-brand-danger/20 p-2 rounded text-brand-danger shrink-0"><i class="fa-solid fa-store-slash fa-fw"></i></div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm mb-1">بدائية العرض والطلب</h4>
+                            <p class="text-[11px] text-slate-300 leading-tight">غياب الربط المباشر بين المصنع والوكيل، والاعتماد على آليات قديمة تعيق نمو التاجر.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-4 flex items-start gap-4 border-l-4 border-l-brand-danger">
+                        <div class="bg-brand-danger/20 p-2 rounded text-brand-danger shrink-0"><i class="fa-solid fa-eye-slash fa-fw"></i></div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm mb-1">العمى المالي والتشتت</h4>
+                            <p class="text-[11px] text-slate-300 leading-tight">تذبذب الأسعار بين المحافظات، وضياع الوقت بين مخلص، محامٍ، وشركة شحن.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="downloadSlide('slide-2', '02_Problem')" class="bg-brand-navy hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 border border-blue-500/30 text-sm"><i class="fa-solid fa-image"></i> صورة</button>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="flex flex-col items-center gap-4">
+            <div id="slide-3" class="slide-frame flex flex-col p-8">
+                <div class="slide-bg-grid opacity-50"></div>
+                <div class="absolute top-0 right-0 w-full h-2 bg-brand-cyan"></div>
+                <div class="glow-circle -top-20 -left-20"></div>
+                
+                <div class="relative z-10 mt-6 mb-6">
+                    <h2 class="text-3xl font-black text-white mb-2">الحل <i class="fa-solid fa-microchip text-brand-cyan mr-2 text-2xl"></i></h2>
+                    <p class="text-brand-cyan font-bold text-lg">بيئة G-MAX 360</p>
+                    <p class="text-slate-300 text-[11px] mt-2 leading-relaxed font-semibold">نحن لا نقدم مجرد تطبيق، نحن نبني البنية التحتية الرقمية للتجارة (Ecosystem):</p>
+                </div>
+
+                <div class="relative z-10 flex flex-col gap-3">
+                    <div class="glass-panel p-3 flex items-center gap-3 border-r-2 border-brand-cyan bg-brand-navy/20">
+                        <div class="w-10 h-10 rounded-full bg-brand-cyan/20 flex items-center justify-center text-brand-cyan shrink-0"><i class="fa-solid fa-shop"></i></div>
+                        <div>
+                            <h4 class="font-bold text-brand-cyan text-sm mb-1">معارض B2B المباشرة</h4>
+                            <p class="text-[10px] text-slate-300 leading-tight">ربط تقني مباشر لعرض المنتجات من المصنع والمورد إلى الوكيل والموزع بدون حواجز.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-panel p-3 flex items-center gap-3 border-r-2 border-brand-gold bg-brand-navy/20">
+                        <div class="w-10 h-10 rounded-full bg-brand-gold/20 flex items-center justify-center text-brand-gold shrink-0"><i class="fa-solid fa-id-card-clip"></i></div>
+                        <div>
+                            <h4 class="font-bold text-brand-gold text-sm mb-1">الهوية التجارية الموثقة</h4>
+                            <p class="text-[10px] text-slate-300 leading-tight">ملف دقيق لكل تاجر (تخصصه، تقييمه) مدعوم بنظام Trust AI Score للضمان.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-3 flex items-center gap-3 border-r-2 border-brand-cyan bg-brand-navy/20">
+                        <div class="w-10 h-10 rounded-full bg-brand-cyan/20 flex items-center justify-center text-brand-cyan shrink-0"><i class="fa-solid fa-satellite-dish"></i></div>
+                        <div>
+                            <h4 class="font-bold text-brand-cyan text-sm mb-1">رادار السوق والتصفية</h4>
+                            <p class="text-[10px] text-slate-300 leading-tight">توجيه البضائع لأعلى المحافظات طلباً، ومناقصات عكسية لتسييل المخزون.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-3 flex items-center gap-3 border-r-2 border-brand-gold bg-brand-navy/20">
+                        <div class="w-10 h-10 rounded-full bg-brand-gold/20 flex items-center justify-center text-brand-gold shrink-0"><i class="fa-solid fa-truck-fast"></i></div>
+                        <div>
+                            <h4 class="font-bold text-brand-gold text-sm mb-1">اللوجستيات التشاركية</h4>
+                            <p class="text-[10px] text-slate-300 leading-tight">خوارزمية ذكية لتقاسم الشحن والحاويات بين التجار، مما يخفض التكاليف فوراً.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="downloadSlide('slide-3', '03_Solution')" class="bg-brand-navy hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 border border-blue-500/30 text-sm"><i class="fa-solid fa-image"></i> صورة</button>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="flex flex-col items-center gap-4">
+            <div id="slide-4" class="slide-frame flex flex-col p-8">
+                <div class="slide-bg-grid opacity-50"></div>
+                <div class="glow-circle top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-50"></div>
+                
+                <div class="relative z-10 mt-6 mb-8 text-center">
+                    <i class="fa-solid fa-chart-pie text-5xl text-brand-gold mb-4"></i>
+                    <h2 class="text-3xl font-black text-white mb-2">حجم الفرصة والفجوة</h2>
+                    <p class="text-brand-gold font-bold text-sm tracking-widest uppercase text-left w-full text-center" dir="ltr">Market Size & The Gap</p>
+                </div>
+
+                <div class="relative z-10 flex flex-col gap-5">
+                    <div class="glass-panel p-4 text-right border-r-4 border-brand-cyan">
+                        <h4 class="font-bold text-brand-cyan text-sm mb-1"><i class="fa-solid fa-earth-americas ml-1"></i> سوق بمليارات بآليات متهالكة</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed font-semibold">
+                            قطاع الـ B2B في العراق ضخم جداً، لكنه يعتمد كلياً على طرق اتفاق، وتسديد، ونقل تقليدية تهدر الوقت وتضعف العرض والطلب.
+                        </p>
+                    </div>
+
+                    <div class="glass-panel p-4 text-right border-r-4 border-brand-gold">
+                        <h4 class="font-bold text-brand-gold text-sm mb-1"><i class="fa-solid fa-industry ml-1"></i> عزلة المصانع والموردين</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed font-semibold">
+                            ضعف شديد في علاقة المصنع بالموزعين في المحافظات البعيدة، مما يجعل التوسع الجغرافي للمصانع مكلفاً وبطيئاً جداً.
+                        </p>
+                    </div>
+
+                    <div class="glass-panel p-4 text-right border-r-4 border-purple-400">
+                        <h4 class="font-bold text-purple-400 text-sm mb-1"><i class="fa-solid fa-link-slash ml-1"></i> غياب الربط المباشر</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed font-semibold">
+                            التاجر يدفع ضريبة تعدد الوسطاء. لا توجد بيئة تقنية حديثة تضمن العرض المباشر وتوثيق الصفقات فورياً بين كافة أطراف السلسلة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <button onclick="downloadSlide('slide-4', '04_Opportunity')" class="bg-brand-navy hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 border border-blue-500/30 text-sm"><i class="fa-solid fa-image"></i> صورة</button>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="flex flex-col items-center gap-4">
+            <div id="slide-5" class="slide-frame flex flex-col p-6">
+                <div class="slide-bg-grid opacity-30"></div>
+                
+                <div class="relative z-10 mt-4 mb-4 text-center">
+                    <h2 class="text-2xl font-black text-white mb-1">نموذج العمل المالي</h2>
+                    <p class="text-brand-cyan font-semibold text-xs uppercase">SaaS + B2B Marketplace Model</p>
+                    <div class="mt-2 bg-brand-navy/30 border border-brand-navy p-2 rounded-lg text-[11px] text-slate-200">
+                        نموذج هجين يضمن تدفقات مستدامة، نهدف لتحقيق <span class="text-brand-gold font-bold">50 مليون د.ع (MRR)</span> أول 6 أشهر عبر 1500 مستخدم.
+                    </div>
+                </div>
+
+                <div class="relative z-10 flex flex-col gap-3 w-full mt-2">
+                    <div class="bg-blue-900/40 p-3 rounded-lg border border-blue-800 flex justify-between items-center">
+                        <div>
+                            <h4 class="font-bold text-blue-300 text-sm"><i class="fa-solid fa-store ml-1"></i> اشتراكات التجار (SaaS)</h4>
+                            <p class="text-[10px] text-slate-300 mt-1">باقات لتجار الجملة والتجزئة للوصول لرادار السوق والتشبيك المباشر.</p>
+                        </div>
+                        <span class="text-[11px] font-bold text-white bg-blue-900/80 px-2 py-1 rounded shrink-0">~20 ألف د.ع</span>
+                    </div>
+
+                    <div class="bg-purple-900/40 p-3 rounded-lg border border-purple-800 flex justify-between items-center">
+                        <div>
+                            <h4 class="font-bold text-purple-300 text-sm"><i class="fa-solid fa-industry ml-1"></i> حسابات النخبة (Premium)</h4>
+                            <p class="text-[10px] text-slate-300 mt-1">للمصانع (متاجر رسمية، ترويج للوكلاء، لوحة بيانات وتحليل للسوق).</p>
+                        </div>
+                        <span class="text-[11px] font-bold text-white bg-purple-900/80 px-2 py-1 rounded shrink-0">~100 ألف د.ع</span>
+                    </div>
+
+                    <div class="bg-amber-900/40 p-3 rounded-lg border border-amber-800 flex flex-col justify-center">
+                        <h4 class="font-bold text-brand-gold text-sm mb-1"><i class="fa-solid fa-money-bill-transfer ml-1"></i> العمولات التشغيلية (Marketplace)</h4>
+                        <p class="text-[10px] text-slate-300 leading-tight">
+                            نسبة (Take Rate) من عمليات "الدفع الآمن" (Escrow)، عمولات الربط مع شركات الشحن التشاركي، ورسوم إرساء المناقصات العكسية.
+                        </p>
+                    </div>
+
+                    <div class="glass-panel p-2 mt-1 text-center border-t-2 border-brand-cyan">
+                        <p class="text-[10px] text-white font-bold leading-tight">
+                            <i class="fa-solid fa-chart-line text-brand-cyan ml-1"></i> القيمة الدائمة للعميل (LTV) ستتضاعف مع زيادة اعتماده على أدواتنا لإتمام صفقاته.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <button onclick="downloadSlide('slide-5', '05_Business_Model')" class="bg-brand-navy hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 border border-blue-500/30 text-sm"><i class="fa-solid fa-image"></i> صورة</button>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="flex flex-col items-center gap-4">
+            <div id="slide-6" class="slide-frame flex flex-col p-8">
+                <div class="slide-bg-grid opacity-50"></div>
+                <div class="absolute -right-20 top-20 text-[150px] text-brand-cyan/5"><i class="fa-solid fa-bullseye"></i></div>
+                
+                <div class="relative z-10 mt-6 mb-8">
+                    <h2 class="text-3xl font-black text-white mb-2">استراتيجية الدخول</h2>
+                    <p class="text-brand-cyan font-bold text-lg">Go-To-Market</p>
+                    <p class="text-slate-300 text-xs mt-2 bg-slate-800/80 p-2 rounded">كيف سنجلب أول 1500 تاجر في الشورجة وجميلة والمحافظات؟</p>
+                </div>
+
+                <div class="relative z-10 flex flex-col gap-5">
+                    <div class="flex gap-4 items-start">
+                        <div class="w-12 h-12 rounded-lg bg-brand-gold/20 flex items-center justify-center text-brand-gold shrink-0 border border-brand-gold/30">
+                            <i class="fa-solid fa-anchor text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-base mb-1">صيد الحيتان (Top-Down)</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">إهداء اشتراكات النخبة لأكبر 50 مصنعاً ومورداً، ليجلبوا هم زبائنهم (تجار التجزئة) للحصول على عروضهم.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 items-start">
+                        <div class="w-12 h-12 rounded-lg bg-brand-danger/20 flex items-center justify-center text-brand-danger shrink-0 border border-brand-danger/30">
+                            <i class="fa-solid fa-bolt text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-base mb-1">الهجوم الميداني (Guerrilla)</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">فريق مستشارين يجوب الأسواق لإثبات كيف يوفر التطبيق 500$ من تكلفة الشحن فوراً.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 items-start">
+                        <div class="w-12 h-12 rounded-lg bg-brand-cyan/20 flex items-center justify-center text-brand-cyan shrink-0 border border-brand-cyan/30">
+                            <i class="fa-solid fa-mobile-screen-button text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-base mb-1">حملات الـ (FOMO) الرقمية</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">إعلانات تظهر للتجار حجم الصفقات والأرباح التي تفوتهم لأنهم ليسوا على المنصة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="downloadSlide('slide-6', '06_GoToMarket')" class="bg-brand-navy hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 border border-blue-500/30 text-sm"><i class="fa-solid fa-image"></i> صورة</button>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="flex flex-col items-center gap-4">
+            <div id="slide-7" class="slide-frame flex flex-col items-center justify-center p-6 text-center">
+                <div class="slide-bg-grid opacity-50"></div>
+                <div class="glow-circle opacity-60"></div>
+                
+                <div class="relative z-10 w-full mb-6">
+                    <h2 class="text-3xl font-black text-white mb-1">الميزة التنافسية للبيئة</h2>
+                    <p class="text-brand-gold font-bold text-lg uppercase tracking-widest">The Ultimate Network</p>
+                    <div class="w-16 h-1 bg-brand-gold mx-auto mt-2 rounded-full"></div>
+                </div>
+
+                <div class="relative z-10 flex flex-col gap-4 w-full">
+                    <div class="glass-panel p-4 relative overflow-hidden text-right border-r-4 border-brand-cyan">
+                        <div class="absolute -left-4 -top-4 text-6xl text-brand-cyan/10"><i class="fa-solid fa-users-gear"></i></div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fa-solid fa-people-arrows text-2xl text-brand-cyan"></i>
+                            <h4 class="font-bold text-white text-base">الشبكة التجارية المتكاملة</h4>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed font-semibold">
+                            تشبيك مباشر يجمع: <span class="text-brand-gold">(مصنع، مورد، وكيل، جملة، تجزئة، أصحاب سوبرماركت)</span> في بيئة واحدة متفاعلة.
+                        </p>
+                    </div>
+
+                    <div class="glass-panel p-4 relative overflow-hidden text-right border-r-4 border-brand-gold">
+                        <div class="absolute -left-4 -top-4 text-6xl text-brand-gold/10"><i class="fa-solid fa-address-card"></i></div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fa-solid fa-star text-2xl text-brand-gold"></i>
+                            <h4 class="font-bold text-white text-base">شفافية الهوية والتقييم</h4>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed font-semibold">
+                            كل مستخدم يمتلك <span class="text-brand-cyan">سجلاً رقمياً</span> يوضح تخصصه وتقييمه بالسوق، مما يقضي على المجهولية ويزرع الثقة.
+                        </p>
+                    </div>
+
+                    <div class="glass-panel p-4 relative overflow-hidden text-right border-r-4 border-purple-500">
+                        <div class="absolute -left-4 -top-4 text-6xl text-purple-500/10"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fa-solid fa-rocket text-2xl text-purple-400"></i>
+                            <h4 class="font-bold text-white text-base">دورة التجارة المباشرة</h4>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed font-semibold">
+                            من عرض منتجات المصنع، إلى طلبات الوكالة. التطبيق ينهي احتكار المعلومات ويرفع كفاءة التوريد بشكل جذري.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <button onclick="downloadSlide('slide-7', '07_Moat')" class="bg-brand-navy hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 border border-blue-500/30 text-sm"><i class="fa-solid fa-image"></i> صورة</button>
+        </div>
+
+        <!-- Slide 8 -->
+        <div class="flex flex-col items-center gap-4">
+            <div id="slide-8" class="slide-frame flex flex-col p-8">
+                <div class="slide-bg-grid opacity-30"></div>
+                
+                <div class="relative z-10 mt-4 mb-8">
+                    <h2 class="text-3xl font-black text-white mb-1">خريطة الطريق</h2>
+                    <p class="text-brand-cyan font-bold text-lg">Execution Roadmap</p>
+                </div>
+
+                <div class="relative z-10 flex-1 flex flex-col">
+                    <div class="absolute right-[23px] top-2 bottom-6 w-1 bg-slate-800 rounded-full"></div>
+
+                    <div class="relative flex gap-6 mb-10 items-start">
+                        <div class="w-12 h-12 rounded-full bg-brand-navy border-4 border-[#0B1120] flex items-center justify-center text-white font-black z-10 shrink-0 shadow-[0_0_15px_rgba(30,58,138,0.8)]">1</div>
+                        <div class="glass-panel p-4 flex-1">
+                            <h4 class="font-bold text-brand-cyan text-lg mb-1">إرساء القواعد للشبكة</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">إطلاق معارض الـ B2B، الواجهة الأساسية، شريط العاجل، ورادار الأسعار.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex gap-6 mb-10 items-start">
+                        <div class="w-12 h-12 rounded-full bg-brand-gold border-4 border-[#0B1120] flex items-center justify-center text-[#0B1120] font-black z-10 shrink-0 shadow-[0_0_15px_rgba(251,191,36,0.6)]">2</div>
+                        <div class="glass-panel p-4 flex-1">
+                            <h4 class="font-bold text-brand-gold text-lg mb-1">الذكاء والثقة</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">تفعيل الهوية التجارية، مؤشر الموثوقية (Trust Score)، ونظام المناقصات.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex gap-6 items-start">
+                        <div class="w-12 h-12 rounded-full bg-brand-danger border-4 border-[#0B1120] flex items-center justify-center text-white font-black z-10 shrink-0 shadow-[0_0_15px_rgba(239,68,68,0.6)]">3</div>
+                        <div class="glass-panel p-4 flex-1">
+                            <h4 class="font-bold text-brand-danger text-lg mb-1">الشريان اللوجستي والمالي</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">إطلاق خوارزمية الشحن التشاركي، العقود الذكية، وبوابة الدفع الآمن.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="downloadSlide('slide-8', '08_Roadmap')" class="bg-brand-navy hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 border border-blue-500/30 text-sm"><i class="fa-solid fa-image"></i> صورة</button>
+        </div>
+
+        <!-- Slide 9 -->
+        <div class="flex flex-col items-center gap-4">
+            <div id="slide-9" class="slide-frame flex flex-col p-8 text-center">
+                <div class="slide-bg-grid opacity-50"></div>
+                <div class="glow-circle -bottom-20 -right-20"></div>
+                
+                <div class="relative z-10 mt-6 mb-6">
+                    <h2 class="text-3xl font-black text-white mb-2">الطلب الاستثماري</h2>
+                    <p class="text-brand-gold font-bold text-lg uppercase tracking-widest">The Ask</p>
+                </div>
+
+                <div class="relative z-10 bg-slate-800/60 border border-slate-700 p-4 rounded-xl mb-8">
+                    <i class="fa-solid fa-handshake-angle text-3xl text-brand-cyan mb-3"></i>
+                    <p class="text-sm text-slate-200 font-semibold leading-relaxed">
+                        نبحث عن شريك استراتيجي / تمويل بقيمة <br>
+                        <span class="text-3xl font-black text-white my-3 inline-block bg-brand-navy/60 px-6 py-2 rounded-lg border border-brand-cyan/50 shadow-[0_0_20px_rgba(34,211,238,0.2)] tracking-wider" dir="ltr">$200,000</span><br>
+                        لتسريع عجلة الهيمنة على السوق وتوسيع الشبكة التجارية.
+                    </p>
+                </div>
+
+                <div class="relative z-10 flex flex-col gap-4 w-full text-right">
+                    <h4 class="font-bold text-white text-sm mb-2 text-center border-b border-slate-700 pb-2">توزيع الميزانية:</h4>
+                    
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span class="text-brand-cyan">التطوير التقني (AI & Blockchain)</span>
+                            <span class="text-white">40%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2.5">
+                            <div class="bg-brand-cyan h-2.5 rounded-full" style="width: 40%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span class="text-brand-gold">التسويق الميداني والاستحواذ</span>
+                            <span class="text-white">40%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2.5">
+                            <div class="bg-brand-gold h-2.5 rounded-full" style="width: 40%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span class="text-purple-400">العمليات التشغيلية واللوجستية</span>
+                            <span class="text-white">20%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2.5">
+                            <div class="bg-purple-500 h-2.5 rounded-full" style="width: 20%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="downloadSlide('slide-9', '09_The_Ask')" class="bg-brand-navy hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 border border-blue-500/30 text-sm"><i class="fa-solid fa-image"></i> صورة</button>
+        </div>
+
+        <!-- Slide 10 -->
+        <div class="flex flex-col items-center gap-4">
+            <div id="slide-10" class="slide-frame flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#0B1120] to-[#1E3A8A]">
+                <div class="slide-bg-grid opacity-30"></div>
+                
+                <div class="relative z-10 flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-full bg-brand-cyan/20 flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(34,211,238,0.5)]">
+                        <i class="fa-solid fa-rocket text-4xl text-brand-cyan"></i>
+                    </div>
+                    
+                    <h2 class="text-3xl font-black text-white mb-6 leading-tight">
+                        دعوة للعمل <br>
+                        <span class="text-brand-gold text-lg uppercase tracking-wider font-bold block mt-2">Call to Action</span>
+                    </h2>
+                    
+                    <div class="glass-panel p-6 border-brand-cyan/50 relative">
+                        <i class="fa-solid fa-quote-right absolute top-4 right-4 text-brand-cyan/20 text-4xl"></i>
+                        <p class="text-lg text-white font-bold leading-relaxed relative z-10">
+                            "السوق العراقي لم يعد يقبل الحلول التقليدية أو الوسطاء المتعددين. مع G-MAX 360، نحن لا نبيع تطبيقاً.. 
+                            <br><br>
+                            <span class="text-brand-cyan text-xl">نحن نبيع السيولة، الشفافية، والربط المباشر.</span>
+                            <br><br>
+                            لنكن معاً قادة التحول الرقمي التجاري في العراق."
+                        </p>
+                    </div>
+
+                    <div class="mt-10 font-bold text-slate-300">
+                        <p class="mb-2 text-lg">G-MAX 360</p>
+                        <p class="text-sm text-brand-gold">Aqsa Integrated Solutions</p>
+                    </div>
+                </div>
+            </div>
+            <button onclick="downloadSlide('slide-10', '10_CTA')" class="bg-brand-navy hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 border border-blue-500/30 text-sm"><i class="fa-solid fa-image"></i> صورة</button>
+        </div>
+
+    </div>
+
+    <!-- Script to handle downloading -->
+    <script>
+        // Function to download single slide as PNG
+        function downloadSlide(slideId, filename) {
+            const slide = document.getElementById(slideId);
+            const originalTransform = slide.style.transform;
+            
+            html2canvas(slide, {
+                scale: 3, 
+                useCORS: true,
+                backgroundColor: "#0B1120",
+                logging: false
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `GMAX360_${filename}.png`;
+                link.href = canvas.toDataURL('image/png', 1.0);
+                link.click();
+            }).catch(err => {
+                console.error("Error capturing slide:", err);
+                alert("حدث خطأ أثناء التنزيل. تأكد من تشغيل الملف على حاسوبك وليس داخل المعاينة.");
+            });
+        }
+
+        // Function to download all slides as a single PDF
+        async function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF('p', 'px', [400, 711]);
+            const button = document.getElementById('pdf-btn');
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-2xl"></i> جاري استخراج العرض...';
+            button.disabled = true;
+
+            try {
+                for (let i = 1; i <= 10; i++) {
+                    const slide = document.getElementById(`slide-${i}`);
+                    const canvas = await html2canvas(slide, {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: "#0B1120",
+                        logging: false
+                    });
+                    
+                    const imgData = canvas.toDataURL('image/jpeg', 0.95);
+                    
+                    if (i > 1) {
+                        pdf.addPage();
+                    }
+                    pdf.addImage(imgData, 'JPEG', 0, 0, 400, 711);
+                }
+                
+                pdf.save('G-MAX_360_Pitch_Deck.pdf');
+                
+            } catch (err) {
+                console.error("Error generating PDF:", err);
+                alert("تم منع التنزيل بواسطة نظام الأمان هنا. أرجوك اتبع التعليمات في الأعلى لنسخ الكود وحفظه كملف HTML في حاسوبك، وسيعمل 100%.");
+            } finally {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
+
